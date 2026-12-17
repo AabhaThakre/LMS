@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="A welcoming place to discover courses and keep your learning moving forward.">
+    <title>LMS — Learn something new</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17233b;
+        --muted: #64708a;
+        --primary: #5146e5;
+        --surface: #fff;
+        --background: #f6f7fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        padding: 22px 0;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.15rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 1rem;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        color: var(--muted);
+        font-size: 0.94rem;
+        font-weight: 600;
+      }
+
+      .nav-links a:hover,
+      .text-link:hover {
+        color: var(--primary);
+      }
+
+      .hero {
+        display: grid;
+        min-height: 510px;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: 60px;
+        padding: 52px 0 74px;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--primary);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 620px;
+        margin-bottom: 20px;
+        font-size: clamp(2.8rem, 6vw, 4.7rem);
+        line-height: 1.05;
+        letter-spacing: -0.065em;
+      }
+
+      .hero-copy {
+        max-width: 520px;
+        margin-bottom: 30px;
+        color: var(--muted);
+        font-size: 1.12rem;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 22px;
+        border-radius: 14px;
+        background: var(--primary);
+        color: #fff;
+        font-weight: 700;
+        box-shadow: 0 10px 24px #5146e533;
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 28px #5146e544;
+      }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-height: 350px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid #e8eaf3;
+        border-radius: 34px;
+        background: linear-gradient(145deg, #e8e7ff, #f8e9ef 72%, #fff5df);
+      }
+
+      .hero-art::before,
+      .hero-art::after {
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        border: 1px solid #ffffffa6;
+        border-radius: 50%;
+        content: "";
+      }
+
+      .hero-art::before {
+        transform: translate(-45px, 30px);
+      }
+
+      .hero-art::after {
+        width: 300px;
+        height: 300px;
+        transform: translate(60px, -25px);
+      }
+
+      .learning-card {
+        z-index: 1;
+        width: min(280px, 75%);
+        padding: 24px;
+        border: 1px solid #ffffffbd;
+        border-radius: 22px;
+        background: #ffffffed;
+        box-shadow: 0 20px 55px #32365a20;
+        transform: rotate(-4deg);
+      }
+
+      .card-icon {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        margin-bottom: 20px;
+        place-items: center;
+        border-radius: 17px;
+        background: #efedff;
+        font-size: 1.5rem;
+      }
+
+      .learning-card h2 {
+        margin-bottom: 6px;
+        font-size: 1.24rem;
+        letter-spacing: -0.03em;
+      }
+
+      .learning-card p {
+        margin-bottom: 20px;
+        color: var(--muted);
+        font-size: 0.91rem;
+      }
+
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+
+      .progress-track {
+        height: 8px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #ececf4;
+      }
+
+      .progress-track span {
+        display: block;
+        width: 68%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--primary);
+      }
+
+      .section {
+        padding: 78px 0;
+      }
+
+      .section-heading {
+        max-width: 620px;
+        margin-bottom: 34px;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 10px;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        line-height: 1.15;
+        letter-spacing: -0.05em;
+      }
+
+      .section-heading p {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .course-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .course {
+        min-height: 218px;
+        padding: 26px;
+        border: 1px solid #e9ebf2;
+        border-radius: 22px;
+        background: var(--surface);
+      }
+
+      .course-icon {
+        display: grid;
+        width: 46px;
+        height: 46px;
+        margin-bottom: 20px;
+        place-items: center;
+        border-radius: 14px;
+        background: #f0efff;
+        font-size: 1.25rem;
+      }
+
+      .course:nth-child(2) .course-icon {
+        background: #e7f7f1;
+      }
+
+      .course:nth-child(3) .course-icon {
+        background: #fff2df;
+      }
+
+      .course h3 {
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+        letter-spacing: -0.025em;
+      }
+
+      .course p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .about {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        align-items: center;
+        gap: 60px;
+        padding: 62px;
+        border-radius: 30px;
+        background: #202b49;
+        color: #fff;
+      }
+
+      .about .eyebrow {
+        color: #b6b1ff;
+      }
+
+      .about h2 {
+        margin-bottom: 0;
+        font-size: clamp(1.9rem, 4vw, 2.7rem);
+        line-height: 1.16;
+        letter-spacing: -0.05em;
+      }
+
+      .about-copy {
+        margin-bottom: 0;
+        color: #d3d8e6;
+      }
+
+      .site-footer {
+        padding: 30px 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .footer-inner p {
+        margin-bottom: 0;
+      }
+
+      .text-link {
+        font-weight: 700;
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          gap: 40px;
+          padding: 52px 0 64px;
+        }
+
+        .hero-art {
+          min-height: 300px;
+        }
+
+        .course-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .about {
+          grid-template-columns: 1fr;
+          gap: 22px;
+          padding: 34px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          width: min(100% - 32px, 1120px);
+        }
+
+        .site-header {
+          padding: 16px 0;
+        }
+
+        .nav-links {
+          gap: 16px;
+          font-size: 0.85rem;
+        }
+
+        .nav-links a:last-child {
+          display: none;
+        }
+
+        .hero {
+          padding-top: 42px;
+        }
+
+        .section {
+          padding: 58px 0;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="LMS home">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>LMS</span>
+        </a>
+        <div class="nav-links">
+          <a href="#courses">Courses</a>
+          <a href="#about">About</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Learn at your own pace</p>
+          <h1 id="hero-title">Make room for what’s next.</h1>
+          <p class="hero-copy">Discover new ideas, build useful skills, and keep your learning journey moving forward.</p>
+          <a class="button" href="#courses">Explore learning paths</a>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a course in progress">
+          <article class="learning-card">
+            <div class="card-icon" aria-hidden="true">✦</div>
+            <h2>Your next chapter</h2>
+            <p>Small steps add up. Pick a topic and start learning today.</p>
+            <div class="progress-label"><span>Learning progress</span><span>68%</span></div>
+            <div class="progress-track" aria-label="Example progress: 68 percent"><span></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container" id="courses" aria-labelledby="courses-title">
+        <div class="section-heading">
+          <p class="eyebrow">Find your starting point</p>
+          <h2 id="courses-title">Explore what you can learn</h2>
+          <p>Browse a few popular areas and follow the curiosity that takes you somewhere new.</p>
+        </div>
+        <div class="course-grid">
+          <article class="course">
+            <div class="course-icon" aria-hidden="true">✎</div>
+            <h3>Creative thinking</h3>
+            <p>Practice fresh ways to shape ideas and solve everyday challenges.</p>
+          </article>
+          <article class="course">
+            <div class="course-icon" aria-hidden="true">⌘</div>
+            <h3>Digital skills</h3>
+            <p>Build confidence with the tools and concepts of a connected world.</p>
+          </article>
+          <article class="course">
+            <div class="course-icon" aria-hidden="true">↗</div>
+            <h3>Personal growth</h3>
+            <p>Develop helpful habits and make progress toward your goals.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container" id="about" aria-labelledby="about-title">
+        <div class="about">
+          <div>
+            <p class="eyebrow">Learning that fits your life</p>
+            <h2 id="about-title">Your journey, your pace.</h2>
+          </div>
+          <p class="about-copy">The best learning experience starts with a single step. Set your own direction, explore at your pace, and come back whenever you’re ready for more.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner container">
+        <p>© <span id="year">2026</span> LMS. Keep learning.</p>
+        <a class="text-link" href="#">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
